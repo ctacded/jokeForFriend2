@@ -1,0 +1,501 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ULTRA GAY COLLECTIVE | Настоящий рай для геев</title>
+    <style>
+        :root {
+            --rainbow-red: #FF0018;
+            --rainbow-orange: #FFA52C;
+            --rainbow-yellow: #FFFF41;
+            --rainbow-green: #008018;
+            --rainbow-blue: #0000F9;
+            --rainbow-purple: #86007D;
+        }
+        
+        body {
+            font-family: 'Comic Sans MS', 'Montserrat', cursive, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f0f0f0;
+            color: #333;
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+        
+        .rainbow-header {
+            background: linear-gradient(
+                90deg,
+                var(--rainbow-red) 0%,
+                var(--rainbow-orange) 20%,
+                var(--rainbow-yellow) 40%,
+                var(--rainbow-green) 60%,
+                var(--rainbow-blue) 80%,
+                var(--rainbow-purple) 100%
+            );
+            color: white;
+            padding: 3rem 0;
+            text-align: center;
+            box-shadow: 0 4px 30px rgba(0,0,0,0.3);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .logo {
+            font-size: 4rem;
+            font-weight: 800;
+            margin-bottom: 0.5rem;
+            text-shadow: 3px 3px 0 rgba(0,0,0,0.2);
+            animation: rainbowText 5s infinite linear;
+        }
+        
+        .tagline {
+            font-size: 1.5rem;
+            font-weight: 300;
+            opacity: 0.9;
+            animation: float 3s ease-in-out infinite;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 2rem auto;
+            padding: 0 1rem;
+        }
+        
+        .card {
+            background: white;
+            border-radius: 15px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            transition: all 0.5s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .card:hover {
+            transform: translateY(-10px) rotate(1deg);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.2);
+        }
+        
+        h2 {
+            color: var(--rainbow-purple);
+            margin-top: 0;
+            font-size: 2.2rem;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.1);
+        }
+        
+        .btn {
+            display: inline-block;
+            background: var(--rainbow-purple);
+            color: white;
+            padding: 1rem 2rem;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 800;
+            margin-top: 1rem;
+            transition: all 0.4s ease;
+            border: none;
+            cursor: pointer;
+            font-size: 1.1rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+        }
+        
+        .btn:hover {
+            background: var(--rainbow-blue);
+            transform: scale(1.1) rotate(5deg);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+        }
+        
+        .services {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+        
+        .service {
+            border-left: 5px solid var(--rainbow-blue);
+            padding-left: 1.5rem;
+            transition: all 0.4s ease;
+        }
+        
+        .service:hover {
+            transform: scale(1.03);
+            background: rgba(0,0,0,0.02);
+        }
+        
+        .footer {
+            background: #222;
+            color: white;
+            text-align: center;
+            padding: 3rem 0;
+            margin-top: 3rem;
+            position: relative;
+        }
+        
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 1.5rem;
+            margin-top: 1.5rem;
+        }
+        
+        .social-icon {
+            color: white;
+            font-size: 2rem;
+            transition: all 0.3s ease;
+        }
+        
+        .social-icon:hover {
+            transform: scale(1.3) rotate(360deg);
+            color: var(--rainbow-yellow);
+        }
+        
+        .billy-gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin: 2rem 0;
+        }
+        
+        .billy-item {
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+            transition: all 0.5s ease;
+            position: relative;
+        }
+        
+        .billy-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+        
+        .billy-item:hover {
+            transform: scale(1.05) rotate(2deg);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+        }
+        
+        .billy-item:hover img {
+            transform: scale(1.1);
+        }
+        
+        .billy-caption {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: rgba(0,0,0,0.7);
+            color: white;
+            padding: 1rem;
+            transform: translateY(100%);
+            transition: transform 0.3s ease;
+        }
+        
+        .billy-item:hover .billy-caption {
+            transform: translateY(0);
+        }
+        
+        .confetti {
+            position: absolute;
+            width: 10px;
+            height: 10px;
+            background-color: var(--rainbow-purple);
+            opacity: 0.7;
+            animation: confettiFall 5s linear infinite;
+        }
+        
+        .dragons {
+            position: absolute;
+            font-size: 2rem;
+            animation: dragonFly 15s linear infinite;
+            opacity: 0.7;
+            z-index: 100;
+        }
+        
+        @keyframes rainbowText {
+            0% { color: var(--rainbow-red); }
+            16% { color: var(--rainbow-orange); }
+            33% { color: var(--rainbow-yellow); }
+            50% { color: var(--rainbow-green); }
+            66% { color: var(--rainbow-blue); }
+            83% { color: var(--rainbow-purple); }
+            100% { color: var(--rainbow-red); }
+        }
+        
+        @keyframes float {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+            100% { transform: translateY(0px); }
+        }
+        
+        @keyframes confettiFall {
+            0% { transform: translateY(-100vh) rotate(0deg); }
+            100% { transform: translateY(100vh) rotate(360deg); }
+        }
+        
+        @keyframes dragonFly {
+            0% { transform: translateX(-100px) translateY(50vh) rotate(0deg); }
+            100% { transform: translateX(calc(100vw + 100px)) translateY(-50vh) rotate(360deg); }
+        }
+        
+        @keyframes rainbowBg {
+            0% { background-color: var(--rainbow-red); }
+            16% { background-color: var(--rainbow-orange); }
+            33% { background-color: var(--rainbow-yellow); }
+            50% { background-color: var(--rainbow-green); }
+            66% { background-color: var(--rainbow-blue); }
+            83% { background-color: var(--rainbow-purple); }
+            100% { background-color: var(--rainbow-red); }
+        }
+        
+        .gay-mode-btn {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            z-index: 1000;
+            background: var(--rainbow-purple);
+            color: white;
+            border: none;
+            padding: 15px;
+            border-radius: 50%;
+            cursor: pointer;
+            font-size: 1.5rem;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+            transition: all 0.3s ease;
+        }
+        
+        .gay-mode-btn:hover {
+            transform: scale(1.2) rotate(180deg);
+            background: var(--rainbow-blue);
+        }
+        
+        .gay-mode {
+            animation: rainbowBg 10s infinite;
+        }
+        
+        @media (max-width: 768px) {
+            .logo {
+                font-size: 2.5rem;
+            }
+            
+            .services {
+                grid-template-columns: 1fr;
+            }
+            
+            .billy-gallery {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<body>
+    <button class="gay-mode-btn" id="gayModeBtn">🌈</button>
+    
+    <header class="rainbow-header" id="mainHeader">
+        <div class="container">
+            <div class="logo">ULTRA GAY COLLECTIVE</div>
+            <div class="tagline">Только хардкор! Только для настоящих геев!</div>
+        </div>
+    </header>
+    
+    <div class="container">
+        <section class="card">
+            <h2>О нас</h2>
+            <p>Мы — самое гейское сообщество во вселенной! Здесь только настоящие мужики, которые любят других мужиков. Наш девиз: "Больше тестостерона, больше страсти!"</p>
+            <p>Основано в честь легендарного Билли Херрингтона. Rest in Power, King! 👑</p>
+            <button class="btn" id="danceBtn">Запустить гей-дискотеку</button>
+        </section>
+        
+        <section class="card">
+            <h2>Галерея славы</h2>
+            <p>Наш вечный кумир и вдохновитель — Билли Херрингтон. Славим его имя!</p>
+            
+            <div class="billy-gallery">
+                <div class="billy-item">
+                    <img src="https://i.imgur.com/JQJQJQJ.jpg" alt="Billy Herrington Legend">
+                    <div class="billy-caption">Билли в расцвете сил</div>
+                </div>
+                <div class="billy-item">
+                    <img src="https://i.imgur.com/ZZZZZZZ.jpg" alt="Billy Herrington Power">
+                    <div class="billy-caption">Момент триумфа</div>
+                </div>
+                <div class="billy-item">
+                    <img src="https://i.imgur.com/YYYYYYY.jpg" alt="Billy Herrington Icon">
+                    <div class="billy-caption">Икона стиля</div>
+                </div>
+                <div class="billy-item">
+                    <img src="https://i.imgur.com/XXXXXXX.jpg" alt="Billy Herrington King">
+                    <div class="billy-caption">Король гей-культуры</div>
+                </div>
+            </div>
+        </section>
+        
+        <section class="card">
+            <h2>Наши услуги</h2>
+            <div class="services">
+                <div class="service">
+                    <h3>Качалка для геев</h3>
+                    <p>Тренировки с нашими инструкторами превратят тебя в настоящего греческого бога. Или хотя бы в подобие Билли.</p>
+                </div>
+                <div class="service">
+                    <h3>Гей-знакомства</h3>
+                    <p>Найди своего принца (или нескольких) в нашем эксклюзивном клубе знакомств.</p>
+                </div>
+                <div class="service">
+                    <h3>Мемология</h3>
+                    <p>Изучаем великое наследие гей-мемов и создаем новые. От "It's okay to be gay" до последних трендов.</p>
+                </div>
+            </div>
+        </section>
+        
+        <section id="contact" class="card">
+            <h2>Присоединяйся!</h2>
+            <p>Хочешь стать частью самого горячего гей-сообщества? Оставь заявку!</p>
+            <form id="gayForm">
+                <input type="text" placeholder="Твое самое гейское имя" required style="width: 100%; padding: 1rem; margin: 0.5rem 0; border: 2px solid var(--rainbow-blue); border-radius: 5px;">
+                <input type="email" placeholder="Твой самый гейский email" required style="width: 100%; padding: 1rem; margin: 0.5rem 0; border: 2px solid var(--rainbow-blue); border-radius: 5px;">
+                <textarea placeholder="Расскажи, насколько ты гей" style="width: 100%; padding: 1rem; margin: 0.5rem 0; border: 2px solid var(--rainbow-blue); border-radius: 5px; height: 100px;"></textarea>
+                <button type="submit" class="btn">Я готов! 🏳️‍🌈</button>
+            </form>
+            <div class="social-links">
+                <a href="#" class="social-icon"><i class="fab fa-instagram"></i></a>
+                <a href="#" class="social-icon"><i class="fab fa-telegram"></i></a>
+                <a href="#" class="social-icon"><i class="fab fa-vk"></i></a>
+                <a href="#" class="social-icon"><i class="fab fa-tiktok"></i></a>
+                <a href="#" class="social-icon"><i class="fab fa-twitter"></i></a>
+            </div>
+        </section>
+    </div>
+    
+    <footer class="footer">
+        <div class="container">
+            <p>© 2023 ULTRA GAY COLLECTIVE. Все права защищены. И не только права.</p>
+            <p>Сделано с любовью, тестостероном и 0% гомофобии.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Активация гей-режима
+        const gayModeBtn = document.getElementById('gayModeBtn');
+        let isGayMode = false;
+        
+        gayModeBtn.addEventListener('click', () => {
+            isGayMode = !isGayMode;
+            document.body.classList.toggle('gay-mode');
+            gayModeBtn.textContent = isGayMode ? '💥' : '🌈';
+            gayModeBtn.style.background = isGayMode ? 'var(--rainbow-red)' : 'var(--rainbow-purple)';
+            
+            if (isGayMode) {
+                createConfetti();
+                createDragons();
+            }
+        });
+        
+        // Гей-дискотека
+        const danceBtn = document.getElementById('danceBtn');
+        const header = document.getElementById('mainHeader');
+        
+        danceBtn.addEventListener('click', () => {
+            header.style.animation = 'rainbowBg 2s infinite';
+            document.querySelectorAll('.card').forEach(card => {
+                card.style.animation = 'rainbowBg 3s infinite';
+            });
+            
+            setTimeout(() => {
+                header.style.animation = '';
+                document.querySelectorAll('.card').forEach(card => {
+                    card.style.animation = '';
+                });
+            }, 10000);
+        });
+        
+        // Создание конфетти
+        function createConfetti() {
+            if (!isGayMode) return;
+            
+            const colors = [
+                'var(--rainbow-red)',
+                'var(--rainbow-orange)',
+                'var(--rainbow-yellow)',
+                'var(--rainbow-green)',
+                'var(--rainbow-blue)',
+                'var(--rainbow-purple)'
+            ];
+            
+            for (let i = 0; i < 100; i++) {
+                const confetti = document.createElement('div');
+                confetti.classList.add('confetti');
+                confetti.style.left = Math.random() * 100 + 'vw';
+                confetti.style.background = colors[Math.floor(Math.random() * colors.length)];
+                confetti.style.width = Math.random() * 15 + 5 + 'px';
+                confetti.style.height = Math.random() * 15 + 5 + 'px';
+                confetti.style.animationDuration = Math.random() * 3 + 2 + 's';
+                confetti.style.animationDelay = Math.random() * 5 + 's';
+                document.body.appendChild(confetti);
+                
+                setTimeout(() => {
+                    confetti.remove();
+                }, 5000);
+            }
+        }
+        
+        // Летающие драконы (потому что почему бы и нет)
+        function createDragons() {
+            if (!isGayMode) return;
+            
+            const dragons = ['🐉', '🌈', '🏳️‍🌈', '👬', '💪'];
+            
+            for (let i = 0; i < 5; i++) {
+                const dragon = document.createElement('div');
+                dragon.classList.add('dragons');
+                dragon.textContent = dragons[Math.floor(Math.random() * dragons.length)];
+                dragon.style.left = '-100px';
+                dragon.style.top = Math.random() * 100 + 'vh';
+                dragon.style.animationDuration = Math.random() * 10 + 5 + 's';
+                document.body.appendChild(dragon);
+                
+                setTimeout(() => {
+                    dragon.remove();
+                }, 15000);
+            }
+        }
+        
+        // Обработка формы
+        const gayForm = document.getElementById('gayForm');
+        
+        gayForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            alert('Поздравляем! Теперь ты официально самый гейский человек на планете! 🎉');
+            gayForm.reset();
+            
+            // Создаем эффект праздника
+            createConfetti();
+            createDragons();
+            document.body.classList.add('gay-mode');
+            setTimeout(() => {
+                document.body.classList.remove('gay-mode');
+            }, 3000);
+        });
+        
+        // Случайные анимации при наведении на элементы
+        document.querySelectorAll('*').forEach(el => {
+            el.addEventListener('mouseenter', () => {
+                if (Math.random() > 0.7) {
+                    el.style.transform = 'rotate(' + (Math.random() * 10 - 5) + 'deg)';
+                    setTimeout(() => {
+                        el.style.transform = '';
+                    }, 500);
+                }
+            });
+        });
+    </script>
+</body>
+</html>
